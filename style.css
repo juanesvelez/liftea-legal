@@ -22,3 +22,34 @@ h3{font-size:1.05rem;margin:1.5rem 0 .3rem}
 ul{padding-left:1.3rem}
 li{margin:.35rem 0}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+/* Shared navigation and reading layout */
+.wrap { max-width: 64rem; padding: 1rem clamp(1rem, 5vw, 4rem) 3rem; }
+header.top { margin-bottom: clamp(2rem, 6vw, 5rem); flex-wrap: wrap; }
+.dot { width: 2rem; height: 2rem; background: url("liftea.png") center / cover; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+nav a, .brand { display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
+nav a { color: var(--text); font-size: .95rem; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); letter-spacing: -.055em; line-height: 1.04; overflow-wrap: break-word; }
+h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; }
+main > p, main > ul, main > details, main > .summary { max-width: 70ch; }
+.summary { padding: clamp(1rem, 3vw, 2rem); }
+.summary p { margin: 0; }
+.hero { background: #251b18; color: #fff8f4; padding: clamp(1.5rem, 5vw, 3.5rem); border-radius: 1.75rem; display: flex; align-items: center; gap: 2rem; }
+.hero p { color: #eddbd3; margin-bottom: 0; }
+.hero img { border-radius: 24%; flex: none; }
+.cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.card { padding: 1.5rem; border-radius: 1.2rem; }
+.card strong { display: block; font-size: 1.25rem; }
+.card strong::after { content: "›"; float: right; }
+.card:hover { border-color: var(--brasa); }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 1rem .25rem; font-weight: 600; }
+summary::marker { color: var(--brasa); }
+summary:focus-visible { outline: 3px solid var(--brasa); }
+details p { margin: 0 0 1.25rem; }
+footer { overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; }
+  .hero img { width: 64px; height: 64px; }
+}
