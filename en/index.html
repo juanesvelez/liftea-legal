@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liftea</title>
 <meta name="description" content="Liftea: strength training log for iPhone and Apple Watch.">
-<link rel="stylesheet" href="../style.css">
+<script src="../theme.js?v=1"></script>
+<link rel="stylesheet" href="../style.css?v=48ae70a-1">
 <link rel="alternate" hreflang="es" href="../index.html">
 <link rel="icon" href="../liftea.png">
 </head>
@@ -15,13 +16,20 @@
     <a class="brand" href="index.html"><img src="../liftea.png" width="34" height="34" alt="">Liftea</a>
     <nav aria-label="Navigation">
       <a href="../index.html" lang="es" hreflang="es">Español</a>
+      <label class="theme" hidden>
+        <select aria-label="Theme" title="Theme">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
     </nav>
   </header>
 <main>
   <section class="hero">
     <div>
-      <h1>Your training<br><em>journal.</em></h1>
-      <p>Log sets, time your rest and track your progress on iPhone and Apple Watch. Liftea is available in Spanish.</p>
+      <h1>Your lifting<br><em>journal.</em></h1>
+      <p>Log your sets, time your rests and track your progress on iPhone and Apple Watch.</p>
     </div>
     <div class="timer"><img src="../Training.png" alt=""></div>
   </section>
@@ -36,7 +44,7 @@
     </a>
   </div>
 </main>
-<footer>Liftea · <a href="mailto:me@juanesvelezm.pro">me@juanesvelezm.pro</a></footer>
+<footer>Liftea is available in Spanish · <a href="mailto:me@juanesvelezm.pro">me@juanesvelezm.pro</a></footer>
 </div>
 </body>
 </html>

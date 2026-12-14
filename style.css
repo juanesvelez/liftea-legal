@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --canvas: #fdfdfc;
   --ink: #19191c;
   --sub: #595961;
@@ -8,16 +8,15 @@
   --dial: #e3ded9;
   --glow: #ffe4ca;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #121213;
-    --ink: #f5f5f7;
-    --sub: #b6b6be;
-    --line: #353538;
-    --accent: #ff8953;
-    --dial: #444143;
-    --glow: #4f2b1e;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #121213;
+  --ink: #f5f5f7;
+  --sub: #b6b6be;
+  --line: #353538;
+  --accent: #ff8953;
+  --dial: #444143;
+  --glow: #4f2b1e;
 }
 * { box-sizing: border-box; }
 body {
@@ -40,6 +39,48 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .top nav { font-size: .95rem; font-weight: 500; }
 .top nav a[lang] { color: var(--sub); }
 .top nav a:hover, .destinations a:hover strong, summary:hover { color: var(--accent); }
+.theme:not([hidden]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.theme::before, .theme::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.theme::before {
+  left: .7rem;
+  width: .8rem;
+  height: .8rem;
+  border: 1.5px solid;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme::after {
+  right: .8rem;
+  width: .33rem;
+  height: .33rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.theme select {
+  appearance: none;
+  width: 7.3rem;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: inherit;
+  padding: 0 1.8rem 0 2.1rem;
+  min-height: 44px;
+  font: inherit;
+  text-align: center;
+}
+.theme select:hover { border-color: var(--sub); }
+.theme option { background: var(--canvas); }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: clamp(2.15rem, 4.3vw, 3.5rem); line-height: 1.06; letter-spacing: -.031em; font-weight: 740; }
 h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); letter-spacing: -.02em; line-height: 1.2; }
@@ -110,4 +151,15 @@ details p { margin-bottom: 1.4rem; color: var(--sub); }
   .destinations strong { font-size: 1.2rem; }
   .destinations span { font-size: .95rem; }
   .support, .policy { margin-block: 1.5rem 3rem; gap: 1.5rem; }
+}
+
+@media (max-width: 27rem) {
+  .brand { font-size: 1.16rem; gap: .35rem; }
+  .top nav { gap: .55rem; }
+  .theme::before { display: none; }
+  .theme select { width: 5.5rem; padding-left: .6rem; }
+}
+@media (max-width: 23rem) {
+  .top:has(nav a:not([lang])) .brand { font-size: 0; gap: 0; min-width: 44px; }
+  .top nav { gap: .5rem; }
 }
